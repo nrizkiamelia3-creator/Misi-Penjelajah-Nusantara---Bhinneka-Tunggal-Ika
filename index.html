@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Penjelajah Nusantara: Bhinneka Tunggal Ika (Kelas 4 SD)</title>
+    <style>
+        :root {
+            --blue-primary: #0284C7;
+            --blue-dark: #1E3A8A;
+            --amber-warm: #F59E0B;
+            --emerald-ok: #059669;
+            --rose-soft: #E11D48;
+            --text-main: #0F172A;
+            --text-muted: #334155;
+            --border-soft: #CBD5E1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+            background: linear-gradient(155deg, #E0F2FE 0%, #F8FAFC 50%, #FEF3C7 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            line-height: 1.55;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
+            text-align: center;
+            user-select: none;
+        }
+
+        .btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn:active:not(:disabled) { transform: translateY(2px); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .btn-primary { background: linear-gradient(135deg, #10B981, #059669); color: #ffffff; }
+        .btn-blue { background: linear-gradient(135deg, #0EA5E9, #0284C7); color: #ffffff; }
+        .btn-amber { background: linear-gradient(135deg, #FBBF24, #F59E0B); color: #451A03; }
+        .btn-purple { background: linear-gradient(135deg, #8B5CF6, #6D28D9); color: #ffffff; }
+        .btn-outline { background: #ffffff; color: var(--text-main); border: 2px solid #94A3B8; }
+        .btn-sm { padding: 8px 13px; font-size: 0.86rem; border-radius: 12px; }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            border: 3px solid #7DD3FC;
+            box-shadow: 0 10px 26px rgba(2, 132, 199, 0.12);
+            height: auto;
+            overflow: visible;
+        }
+
+        /* =========================================================
+           1. LAYAR AWAL (CP, 4 TP UTUH, RINGKASAN MATERI & NAMA)
+           ========================================================= */
+        .hero-header {
+            background: linear-gradient(135deg, #1E3A8A 0%, #0284C7 55%, #D97706 100%);
+            color: #ffffff;
+            padding: 24px 20px;
+            text-align: center;
+            border-radius: 19px 19px 0 0;
+            border-bottom: 4px solid #FBBF24;
+        }
+
+        .subject-pill {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-header h1 {
+            font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .hero-header p {
+            font-size: 0.98rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 600;
+        }
+
+        .lobby-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .lobby-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cp-box {
+            background: #FFFBEB;
+            border: 2.5px solid #F59E0B;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            height: auto;
+            overflow: visible;
+        }
+
+        .cp-box h2 {
+            font-size: 1.08rem;
+            color: #92400E;
+            margin-bottom: 8px;
+        }
+
+        .cp-text {
+            background: #ffffff;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 2px solid #FCD34D;
+            font-weight: 700;
+            color: #0F172A;
+            font-size: 0.96rem;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        .cp-note {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #451A03;
+            background: #FEF3C7;
+            border: 1.5px dashed #D97706;
+            border-radius: 10px;
+            padding: 9px 12px;
+            word-wrap: break-word;
+        }
+
+        .tp-box {
+            background: #EFF6FF;
+            border: 2.5px solid #2563EB;
+            border-radius: 16px;
+            padding: 16px;
+            height: auto;
+            overflow: visible;
+        }
+
+        .tp-box h2 {
+            font-size: 1.08rem;
+            color: #1E3A8A;
+            margin-bottom: 12px;
+        }
+
+        .tp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .tp-item {
+            background: #ffffff;
+            border: 2px solid #3B82F6;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            align-items: flex-start;
+            width: 100%;
+            height: auto;
+            min-height: fit-content;
+            overflow: visible;
+        }
+
+        .tp-num {
+            background: #1D4ED8;
+            color: #ffffff;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tp-desc-text {
+            color: #0F172A;
+            font-size: 0.94rem;
+            font-weight: 600;
+            line-height: 1.5;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            flex: 1;
+        }
+
+        .start-panel {
+            background: #F8FAFC;
+            border: 2.5px solid #93C5FD;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: auto;
+        }
+
+        .room-preview-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .room-chip {
+            background: #ffffff;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0F172A;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .no-timer-badge {
+            background: #ECFDF5;
+            border: 2px solid #10B981;
+            color: #065F46;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            color: #0F172A;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 2.5px solid #2563EB;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0F172A;
+            background: #ffffff;
+        }
+
+        .alert-inline {
+            background: #FEE2E2;
+            border: 2px solid #EF4444;
+            color: #991B1B;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           2. HUD ATAS, KEMAJUAN & KODE RAHASIA 3 DIGIT
+           ========================================================= */
+        .hud-bar {
+            background: #ffffff;
+            border-bottom: 3px solid #2563EB;
+            padding: 10px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .hud-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .hud-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-stat {
+            background: #F1F5F9;
+            border: 2px solid #94A3B8;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #0F172A;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .room-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .r-tab {
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            border: 2px solid #94A3B8;
+            background: #F8FAFC;
+            color: #334155;
+        }
+
+        .r-tab.active {
+            background: #1D4ED8;
+            border-color: #1E3A8A;
+            color: #ffffff;
+        }
+
+        .r-tab.done {
+            background: #059669;
+            border-color: #065F46;
+            color: #ffffff;
+        }
+
+        .progress-bar-outer {
+            width: 100%;
+            height: 12px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            border: 1.5px solid #94A3B8;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0EA5E9, #10B981);
+            transition: width 0.35s ease;
+        }
+
+        .code-tracker-bar {
+            background: #1E293B;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .digit-slots {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .digit-slot {
+            width: 46px;
+            height: 50px;
+            border-radius: 12px;
+            border: 2.5px solid #64748B;
+            background: #0F172A;
+            color: #94A3B8;
+            font-size: 1.4rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .digit-slot.unlocked {
+            border-color: #FBBF24;
+            background: #FEF3C7;
+            color: #92400E;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+        }
+
+        .tp-target-banner {
+            background: #FFFBEB;
+            border: 3px solid #D97706;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .tp-target-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tp-target-badge {
+            background: #B45309;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            display: inline-block;
+        }
+
+        .tp-target-text {
+            font-weight: 700;
+            color: #0F172A;
+            font-size: 0.96rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* =========================================================
+           3. PANGGUNG MINI-GAME 3D (ROBLOX OBBY, MAZE CHASE, STUMBLE)
+           ========================================================= */
+        .game-stage-wrapper {
+            background: #ffffff;
+            border: 3px solid #3B82F6;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            height: auto;
+        }
+
+        .stage-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .stage-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #1E3A8A;
+        }
+
+        .hint-box {
+            background: #F3E8FF;
+            border: 2px dashed #8B5CF6;
+            color: #4C1D95;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .arcade-layout {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 18px;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .arcade-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .canvas-box {
+            background: #0F172A;
+            border-radius: 16px;
+            padding: 8px;
+            border: 3px solid #1E3A8A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        canvas.game-canvas {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            background: #0284C7;
+        }
+
+        .control-panel {
+            background: #F8FAFC;
+            border: 2px solid #CBD5E1;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .touch-pad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .ctrl-btn {
+            background: #1D4ED8;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 8px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1E3A8A;
+            user-select: none;
+        }
+
+        .ctrl-btn:active {
+            transform: translateY(2px);
+        }
+
+        .ctrl-btn.jump {
+            background: #F59E0B;
+            color: #451A03;
+            box-shadow: 0 4px 0 #B45309;
+        }
+
+        /* Gembok Pintu 3 Digit */
+        .padlock-panel {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border: 3px solid #D97706;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .padlock-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .padlock-inputs input {
+            width: 58px;
+            height: 64px;
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 900;
+            border-radius: 12px;
+            border: 3px solid #B45309;
+            background: #ffffff;
+            color: #0F172A;
+        }
+
+        /* =========================================================
+           4. MODAL PERTANYAAN & MODAL RINGKASAN MATERI
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 3px solid #2563EB;
+            max-width: 720px;
+            width: 100%;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            margin: auto;
+        }
+
+        .modal-head {
+            background: #1D4ED8;
+            color: #ffffff;
+            padding: 16px 20px;
+            border-radius: 17px 17px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 80vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: #F8FAFC;
+            border: 2.5px solid #94A3B8;
+            border-radius: 14px;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0F172A;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.15s;
+            line-height: 1.45;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #2563EB;
+            background: #EFF6FF;
+        }
+
+        .option-btn.correct {
+            border-color: #059669;
+            background: #D1FAE5;
+            color: #064E3B;
+        }
+
+        .option-btn.wrong {
+            border-color: #E11D48;
+            background: #FFE4E6;
+            color: #881337;
+        }
+
+        .opt-letter {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 2px solid #64748B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.86rem;
+            flex-shrink: 0;
+        }
+
+        .feedback-panel {
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .feedback-panel.ok {
+            background: #ECFDF5;
+            border: 2px solid #10B981;
+            color: #064E3B;
+        }
+
+        .feedback-panel.retry {
+            background: #FFF1F2;
+            border: 2px solid #F43F5E;
+            color: #881337;
+        }
+
+        /* =========================================================
+           5. LAYAR AKHIR: RAPOR TP & SERTIFIKAT
+           ========================================================= */
+        .rapor-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        .rapor-table th, .rapor-table td {
+            border: 2px solid #CBD5E1;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.94rem;
+            color: #0F172A;
+            vertical-align: top;
+        }
+
+        .rapor-table th {
+            background: #1E3A8A;
+            color: #ffffff;
+        }
+
+        .cert-box {
+            border: 6px double #D97706;
+            background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #print-certificate, #print-certificate * { visibility: visible; }
+            #print-certificate {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- =================================================================
+         LAYAR 1: BERANDA (CP, 4 TP TERLIHAT PENUH, RINGKASAN MATERI & NAMA)
+         ================================================================= -->
+    <section id="screen-lobby" class="container">
+        <div class="card">
+            <div class="hero-header">
+                <div class="subject-pill">
+                    <span>📘 Pendidikan Pancasila</span>
+                    <span>•</span>
+                    <span>🏫 Kelas IV SD (Fase B)</span>
+                    <span>•</span>
+                    <span>🇮🇩 Elemen: Bhinneka Tunggal Ika</span>
+                </div>
+                <h1>🧭 Misi Penjelajah Nusantara: Bhinneka Tunggal Ika (3D)</h1>
+                <p>Taklukkan 3 Dunia Permainan 3D Interaktif, pecahkan teka-teki keberagaman di setiap pos, dan buka gerbang rahasia tanpa batas waktu!</p>
+            </div>
+
+            <div class="lobby-grid">
+                <div>
+                    <div class="cp-box">
+                        <h2>📜 Capaian Pembelajaran (CP) — Elemen Bhinneka Tunggal Ika</h2>
+                        <div class="cp-text">
+                            "Peserta didik mampu membedakan dan menghargai identitas, keluarga, dan teman-temannya sesuai budaya, suku bangsa, bahasa, agama dan kepercayaannya di lingkungan sekitar."
+                        </div>
+                        <div class="cp-note">
+                            ℹ️ <strong>Catatan Ruang Lingkup:</strong> Rumusan CP di atas merupakan kutipan spesifik pada elemen <strong>Bhinneka Tunggal Ika</strong> yang relevan dengan permainan ini, bukan keseluruhan rumusan CP Pendidikan Pancasila Fase B Kelas IV.
+                        </div>
+                    </div>
+
+                    <div class="tp-box">
+                        <h2>🎯 4 Tujuan Pembelajaran (TP) yang Akan Dicapai</h2>
+                        <div class="tp-list">
+                            <div class="tp-item">
+                                <span class="tp-num">TP 1</span>
+                                <div class="tp-desc-text">Mengidentifikasi keberagaman identitas diri, keluarga, dan teman di lingkungan sekitar dengan tepat.</div>
+                            </div>
+                            <div class="tp-item">
+                                <span class="tp-num">TP 2</span>
+                                <div class="tp-desc-text">Membedakan keberagaman budaya, suku bangsa, dan bahasa daerah di Indonesia melalui ciri khasnya.</div>
+                            </div>
+                            <div class="tp-item">
+                                <span class="tp-num">TP 3</span>
+                                <div class="tp-desc-text">Mengenal keberagaman agama dan kepercayaan beserta tempat ibadah dan hari besarnya di lingkungan sekitar.</div>
+                            </div>
+                            <div class="tp-item">
+                                <span class="tp-num">TP 4</span>
+                                <div class="tp-desc-text">Menunjukkan sikap menghargai dan perilaku toleransi terhadap keberagaman identitas dalam kehidupan sehari-hari.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-panel">
+                    <div>
+                        <h3 style="font-size: 1.08rem; color: #1E3A8A;">🎮 3 Ruang Misteri dengan Dunia 3D Berbeda:</h3>
+                        <div class="room-preview-list">
+                        <div class="room-chip">🟦 <span><strong>Ruang 1 (TP 1 & TP 2):</strong> <em>3D Roblox Obby Nusantara</em> — Lompati balok melayang 3D dengan avatar blocky menuju 3 Pos Checkpoint!</span></div>
+                        <div class="room-chip">🔮 <span><strong>Ruang 2 (TP 2 & TP 3):</strong> <em>3D Maze Chase Harmoni</em> — Jelajahi lorong labirin 3D (First-Person + Radar) dan kumpulkan 3 Kristal Cahaya dengan tenang!</span></div>
+                        <div class="room-chip">👑 <span><strong>Ruang 3 (TP 4):</strong> <em>3D Stumble Guys Arena Persatuan</em> — Berlari melewati palang berputar & bola rintangan 3D menuju 3 Gerbang Mahkota!</span></div>
+                    </div>
+                    </div>
+
+                    <div class="no-timer-badge">
+                        🌿 <strong>Tanpa Batas Waktu (Timer):</strong> Tidak ada penghitung waktu mundur agar siswa dapat bermain dan membaca materi dengan tenang.
+                    </div>
+
+                    <div class="input-group">
+                        <label for="input-student-name">✏️ Nama Lengkap Siswa atau Kelompok:</label>
+                        <input type="text" id="input-student-name" placeholder="Contoh: Novi / Kelompok Garuda">
+                    </div>
+
+                    <div id="lobby-warning" class="alert-inline hidden">
+                        ⚠️ Silakan isi nama lengkap siswa atau kelompok terlebih dahulu sebelum memulai!
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="btn btn-primary" onclick="startAdventure()">
+                            🚀 Mulai Petualangan 3D
+                        </button>
+                        <button class="btn btn-amber" onclick="openMaterialModal()">
+                            📖 Baca Ringkasan Materi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         LAYAR 2: AREA PERMAINAN ESCAPE ROOM 3D
+         ================================================================= -->
+    <section id="screen-game" class="hidden">
+        <header class="hud-bar">
+            <div class="hud-inner">
+                <div class="hud-group">
+                    <div class="pill-stat" style="background: #EFF6FF; border-color: #3B82F6;">
+                        <span>🧭</span>
+                        <span id="hud-name">Penjelajah</span>
+                    </div>
+
+                    <div class="room-tabs">
+                        <div id="tab-r0" class="r-tab active">Ruang 1: 3D Roblox Obby</div>
+                        <div id="tab-r1" class="r-tab">Ruang 2: 3D Maze Chase</div>
+                        <div id="tab-r2" class="r-tab">Ruang 3: 3D Stumble Guys</div>
+                    </div>
+                </div>
+
+                <div class="hud-group">
+                    <button class="btn btn-outline btn-sm" id="btn-sound" onclick="toggleSound()">🔊 Suara: ON</button>
+                    <button class="btn btn-purple btn-sm" onclick="toggleHint()">💡 Petunjuk</button>
+                    <button class="btn btn-amber btn-sm" onclick="openMaterialModal()">📖 Materi</button>
+                    <button class="btn btn-outline btn-sm" onclick="returnToLobby()">🏠 Beranda</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="progress-bar-outer">
+                <div class="progress-bar-fill" id="overall-progress"></div>
+            </div>
+
+            <div class="code-tracker-bar">
+                <div>
+                    <div style="font-size: 0.82rem; color: #93C5FD; font-weight: 800; text-transform: uppercase;">🔑 Kode Gembok Ruangan Saat Ini (3 Digit)</div>
+                    <div style="font-size: 0.92rem; color: #E2E8F0; font-weight: 600;">Selesaikan 3 pos tantangan di dunia 3D untuk membuka semua digit kode!</div>
+                </div>
+                <div class="digit-slots">
+                    <div class="digit-slot" id="slot-0">?</div>
+                    <div class="digit-slot" id="slot-1">?</div>
+                    <div class="digit-slot" id="slot-2">?</div>
+                </div>
+            </div>
+
+            <div class="tp-target-banner">
+                <div class="tp-target-top">
+                    <span class="tp-target-badge" id="banner-tp-code">TUJUAN PEMBELAJARAN YANG DICAPAI: TP 1 & TP 2</span>
+                    <span class="pill-stat" id="hud-step-info">Terkumpul: 0 / 3 Digit</span>
+                </div>
+                <div class="tp-target-text" id="banner-tp-desc"></div>
+            </div>
+
+            <div class="game-stage-wrapper">
+                <div class="stage-header">
+                    <div class="stage-title" id="room-title">🟦 Ruang 1: 3D Roblox Obby Nusantara</div>
+                </div>
+
+                <div id="hint-container" class="hint-box hidden"></div>
+                <div id="stage-content"></div>
+                <div id="stage-feedback" class="feedback-panel hidden" style="margin-top: 14px;"></div>
+            </div>
+        </main>
+    </section>
+
+    <!-- =================================================================
+         LAYAR 3: RAPOR CAPAIAN TP 1-4 & SERTIFIKAT KELULUSAN
+         ================================================================= -->
+    <section id="screen-final" class="container hidden">
+        <div class="card" style="padding: 24px;">
+            <div style="text-align: center; margin-bottom: 14px;">
+                <span class="tp-target-badge" style="background: #059669;">🎉 SELAMAT! KAMU BERHASIL MELARIKAN DIRI DARI SEMUA RUANG MISTERI 3D!</span>
+                <h2 style="font-size: 1.75rem; color: #1E3A8A; margin-top: 8px;">📊 Rapor Capaian Tujuan Pembelajaran (TP 1 – TP 4)</h2>
+                <p style="color: #334155; font-weight: 600;">Rekapitulasi penguasaan materi Pendidikan Pancasila Kelas IV elemen Bhinneka Tunggal Ika:</p>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="rapor-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 90px;">Kode TP</th>
+                            <th>Rumusan Tujuan Pembelajaran</th>
+                            <th style="width: 250px;">Status Capaian</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rapor-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="cert-box" id="print-certificate">
+                <div style="font-size: 0.88rem; font-weight: 900; color: #B45309; letter-spacing: 1px;">
+                    PIAGAM PENGHARGAAN PENDIDIKAN PANCASILA KELAS IV SD
+                </div>
+                <h3 style="font-size: 1.85rem; color: #1E3A8A; margin: 8px 0;">
+                    SERTIFIKAT DUTA BHINNEKA TUNGGAL IKA
+                </h3>
+                <p style="font-weight: 600; color: #334155;">Diberikan dengan bangga kepada:</p>
+                <div style="font-size: 1.7rem; font-weight: 900; color: #0284C7; margin: 10px 0; border-bottom: 3px dashed #F59E0B; display: inline-block; padding: 0 24px;" id="cert-student-name">
+                    Penjelajah Nusantara
+                </div>
+                <p style="max-width: 680px; margin: 10px auto; font-weight: 700; color: #0F172A; font-size: 0.96rem;">
+                    Telah menuntaskan tantangan 3D Roblox Obby Nusantara, 3D Maze Chase Harmoni, dan 3D Stumble Guys Arena Persatuan, serta menunjukkan sikap menghargai keberagaman budaya, suku bangsa, bahasa, agama, dan kepercayaan.
+                </p>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+                <button class="btn btn-blue" onclick="window.print()">🖨️ Cetak / Simpan Sertifikat</button>
+                <button class="btn btn-primary" onclick="restartAll()">🔄 Mainkan Ulang dari Awal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         MODAL PERTANYAAN SAAT MENYENTUH CHECKPOINT / KRISTAL / MAHKOTA
+         ================================================================= -->
+    <div id="modal-question" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-head" style="background: #B45309;">
+                <h3 id="q-modal-title" style="font-size: 1.1rem;">🎁 Tantangan Ditemukan!</h3>
+                <span class="tp-target-badge" style="background: #0F172A;" id="q-modal-tp">TP 1</span>
+            </div>
+            <div class="modal-body">
+                <div id="q-modal-story" style="background: #F1F5F9; border-left: 5px solid #0284C7; padding: 12px 14px; border-radius: 10px; font-weight: 600; color: #0F172A; font-size: 0.95rem;"></div>
+                <div id="q-modal-prompt" style="font-weight: 800; font-size: 1.04rem; color: #0F172A;"></div>
+                <div id="q-modal-options" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                <div id="q-modal-feedback" class="feedback-panel hidden"></div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+                    <button id="q-modal-continue" class="btn btn-primary hidden" onclick="closeQuestionModal()">
+                        ✅ Ambil Digit Kode & Lanjut Bermain 3D
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL RINGKASAN MATERI
+         ================================================================= -->
+    <div id="modal-material" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 style="font-size: 1.15rem;">📖 Ringkasan Materi: Keberagaman Identitas di Sekitar Kita</h3>
+                <button class="btn btn-sm" style="background: rgba(255,255,255,0.25); color: #ffffff;" onclick="closeMaterialModal()">✕ Tutup</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #FFFBEB; border: 2px solid #F59E0B; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; color: #451A03;">
+                    <strong>📌 Catatan Ruang Lingkup CP:</strong> Rumusan CP yang digunakan merupakan kutipan spesifik pada elemen <strong>Bhinneka Tunggal Ika</strong> yang relevan dengan permainan ini, bukan keseluruhan rumusan CP Pendidikan Pancasila Fase B Kelas IV.
+                </div>
+                <div style="background: #EFF6FF; border: 1.5px solid #93C5FD; padding: 12px 14px; border-radius: 12px;">
+                    <strong style="color: #1E3A8A;">1. Keberagaman Identitas Diri, Keluarga, dan Teman (TP 1)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 4px; color: #0F172A;">Setiap anak memiliki identitas unik meliputi asal daerah keluarga, marga/nama keluarga, bahasa sehari-hari, kegemaran, makanan khas, serta tradisi di rumah.</p>
+                </div>
+                <div style="background: #FEF3C7; border: 1.5px solid #FCD34D; padding: 12px 14px; border-radius: 12px;">
+                    <strong style="color: #92400E;">2. Keberagaman Budaya, Suku Bangsa & Bahasa Daerah (TP 2)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 4px; color: #0F172A;">Kekayaan suku bangsa Indonesia antara lain: <strong>Suku Sasak</strong> (NTB – Bale Lumbung & Bahasa Sasak), <strong>Suku Minangkabau</strong> (Sumatra Barat – Rumah Gadang & Tari Piring), <strong>Suku Jawa</strong> (Jawa Tengah/Timur – Rumah Joglo & Bahasa Krama), dan <strong>Suku Bugis</strong> (Sulawesi Selatan – Perahu Pinisi). Bahasa Indonesia adalah bahasa persatuan yang menyatukan berbagai daerah.</p>
+                </div>
+                <div style="background: #ECFDF5; border: 1.5px solid #6EE7B7; padding: 12px 14px; border-radius: 12px;">
+                    <strong style="color: #065F46;">3. Keberagaman Agama & Kepercayaan (TP 3)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 4px; color: #0F172A;">Enam agama di Indonesia beserta tempat ibadah dan hari besarnya: <strong>Islam</strong> (Masjid – Idulfitri), <strong>Kristen & Katolik</strong> (Gereja – Natal & Paskah), <strong>Hindu</strong> (Pura – Nyepi & Galungan), <strong>Buddha</strong> (Vihara – Waisak), dan <strong>Khonghucu</strong> (Kelenteng – Tahun Baru Imlek), serta penghayat kepercayaan kepada Tuhan YME.</p>
+                </div>
+                <div style="background: #F3E8FF; border: 1.5px solid #D8B4FE; padding: 12px 14px; border-radius: 12px;">
+                    <strong style="color: #6B21A8;">4. Sikap Menghargai & Toleransi (TP 4)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 4px; color: #0F172A;">Semboyan <em>Bhinneka Tunggal Ika</em> berarti "berbeda-beda tetapi tetap satu jua". Diwujudkan dengan tidak mengejek bekal atau logat bicara teman, menghormati waktu ibadah teman, dan menjaga kerukunan saat tradisi daerah berlangsung.</p>
+                </div>
+                <button class="btn btn-primary" onclick="closeMaterialModal()">✅ Mengerti, Kembali ke Permainan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           EFEK SUARA SINTETIS RINGAN (WEB AUDIO API TANPA URL EKSTERNAL)
+           ===================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq, type, duration, vol = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function sfxJump() { playTone(380, "sine", 0.18, 0.12); setTimeout(() => playTone(540, "sine", 0.15, 0.1), 70); }
+        function sfxCollect() { playTone(587, "triangle", 0.14, 0.14); setTimeout(() => playTone(880, "triangle", 0.22, 0.14), 90); }
+        function sfxWrong() { playTone(210, "sawtooth", 0.25, 0.1); }
+        function sfxWin() {
+            [523, 659, 784, 1046].forEach((f, idx) => {
+                setTimeout(() => playTone(f, "triangle", 0.28, 0.15), idx * 120);
+            });
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById("btn-sound").textContent = soundEnabled ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+        }
+
+        /* =====================================================================
+           DATA KURIKULUM, BANK PERTANYAAN PER RUANG & KODE RAHASIA 3 DIGIT
+           ===================================================================== */
+        const TP_DATA = [
+            { code: "TP 1", text: "Mengidentifikasi keberagaman identitas diri, keluarga, dan teman di lingkungan sekitar dengan tepat." },
+            { code: "TP 2", text: "Membedakan keberagaman budaya, suku bangsa, dan bahasa daerah di Indonesia melalui ciri khasnya." },
+            { code: "TP 3", text: "Mengenal keberagaman agama dan kepercayaan beserta tempat ibadah dan hari besarnya di lingkungan sekitar." },
+            { code: "TP 4", text: "Menunjukkan sikap menghargai dan perilaku toleransi terhadap keberagaman identitas dalam kehidupan sehari-hari." }
+        ];
+
+        const ROOMS = [
+            {
+                title: "🟦 Ruang 1: 3D Roblox Obby Nusantara",
+                tpCode: "TP 1 & TP 2",
+                tpDesc: "TP 1: Mengidentifikasi keberagaman identitas diri, keluarga, dan teman di lingkungan sekitar. • TP 2: Membedakan keberagaman budaya, suku bangsa, dan bahasa daerah di Indonesia melalui ciri khasnya.",
+                hint: "Gerakkan karakter blocky ke Kiri/Kanan/Maju dan tekan tombol LOMPAT (atau Spasi) untuk melompati balok melayang menuju 3 Pos Checkpoint emas bercahaya!",
+                lockCode: ["4", "8", "2"],
+                questions: [
+                    {
+                        badge: "Checkpoint 1 • TP 1",
+                        tpIdx: 0,
+                        story: "Raka menunjukkan foto rumah kakeknya di Pulau Lombok. Bangunan lumbung padinya beratap melengkung (Bale Lumbung) dan keluarganya sehari-hari bertutur dalam Bahasa Sasak.",
+                        prompt: "Berdasarkan ciri identitas keluarganya, berasal dari daerah dan suku manakah keluarga Raka?",
+                        options: [
+                            "Nusa Tenggara Barat (NTB) — Suku Sasak",
+                            "Sumatra Utara — Suku Batak",
+                            "Sulawesi Selatan — Suku Bugis",
+                            "Jawa Timur — Suku Madura"
+                        ],
+                        correct: 0,
+                        explain: "Tepat! Rumah Bale Lumbung dan Bahasa Sasak merupakan identitas budaya keluarga Suku Sasak dari Pulau Lombok, NTB."
+                    },
+                    {
+                        badge: "Checkpoint 2 • TP 1",
+                        tpIdx: 0,
+                        story: "Di kelas IV ada Made yang gemar menari tarian Bali dan Tigor Sinaga yang memiliki nama keluarga (marga) di belakang namanya dari keluarga besarnya di Sumatra Utara.",
+                        prompt: "Identitas keluarga yang paling sesuai untuk Made dan Tigor adalah...",
+                        options: [
+                            "Made berasal dari Kalimantan, Tigor berasal dari Papua",
+                            "Made berasal dari Bali, sedangkan Tigor memiliki marga Suku Batak dari Sumatra Utara",
+                            "Keduanya berasal dari suku bangsa yang sama di Pulau Jawa",
+                            "Nama marga hanya dimiliki oleh masyarakat di Pulau Bali"
+                        ],
+                        correct: 1,
+                        explain: "Benar! Nama Made adalah ciri identitas keluarga Bali, sedangkan nama marga Sinaga adalah identitas keluarga Suku Batak."
+                    },
+                    {
+                        badge: "Checkpoint 3 • TP 2",
+                        tpIdx: 1,
+                        story: "Rumah Gadang dengan atap bergonjong runcing dan Tari Piring merupakan warisan budaya dari Sumatra Barat, sedangkan Rumah Joglo berasal dari Jawa Tengah.",
+                        prompt: "Suku bangsa pemilik Rumah Gadang dan Tari Piring tersebut adalah...",
+                        options: [
+                            "Suku Asmat",
+                            "Suku Minangkabau",
+                            "Suku Dayak",
+                            "Suku Banjar"
+                        ],
+                        correct: 1,
+                        explain: "Hebat! Rumah Gadang dan Tari Piring adalah kekayaan budaya Suku Minangkabau dari Sumatra Barat."
+                    }
+                ]
+            },
+            {
+                title: "🔮 Ruang 2: 3D Maze Chase Harmoni (First-Person Labirin)",
+                tpCode: "TP 2 & TP 3",
+                tpDesc: "TP 2: Membedakan keberagaman bahasa daerah di Indonesia. • TP 3: Mengenal keberagaman agama dan kepercayaan beserta tempat ibadah dan hari besarnya di lingkungan sekitar.",
+                hint: "Putar arah pandang Kiri/Kanan lalu Maju menyusuri lorong 3D (perhatikan Radar Mini-Map di pojok kanan atas layar 3D) untuk menemukan dan mengambil 3 Kristal Cahaya!",
+                lockCode: ["7", "3", "9"],
+                questions: [
+                    {
+                        badge: "Kristal 1 • TP 2",
+                        tpIdx: 1,
+                        story: "Di sekolah dasar, teman-teman berasal dari berbagai suku dengan bahasa daerah berbeda seperti 'Sampurasun' (Sunda), 'Horas' (Batak), dan 'Tabe' (Bugis).",
+                        prompt: "Bahasa pemersatu yang digunakan agar semua suku bangsa di Indonesia dapat saling memahami saat berbicara adalah...",
+                        options: [
+                            "Bahasa Daerah masing-masing saja",
+                            "Bahasa Indonesia",
+                            "Bahasa Asing",
+                            "Bahasa Isyarat saja"
+                        ],
+                        correct: 1,
+                        explain: "Benar! Bahasa daerah adalah kekayaan budaya lokal, sedangkan Bahasa Indonesia adalah bahasa persatuan bangsa."
+                    },
+                    {
+                        badge: "Kristal 2 • TP 3",
+                        tpIdx: 2,
+                        story: "Tempat ibadah ini memiliki atap bertingkat khas Bali (Meru). Umatnya bersembahyang dengan sarana canang sari dan merayakan Hari Raya Nyepi serta Galungan.",
+                        prompt: "Nama tempat ibadah dan agama yang dimaksud adalah...",
+                        options: [
+                            "Vihara — Agama Buddha",
+                            "Pura — Agama Hindu",
+                            "Kelenteng — Agama Khonghucu",
+                            "Gereja — Agama Kristen"
+                        ],
+                        correct: 1,
+                        explain: "Tepat sekali! Pura adalah tempat ibadah umat Hindu dengan hari raya Nyepi dan Galungan."
+                    },
+                    {
+                        badge: "Kristal 3 • TP 3",
+                        tpIdx: 2,
+                        story: "Keluarga Mei menyalakan lampion berwarna merah saat malam pergantian tahun penanggalan Tionghoa dan bersembahyang di Kelenteng.",
+                        prompt: "Hari besar keagamaan yang dirayakan oleh keluarga Mei (umat Khonghucu) adalah...",
+                        options: [
+                            "Hari Raya Waisak",
+                            "Tahun Baru Imlek",
+                            "Hari Raya Idulfitri",
+                            "Hari Raya Paskah"
+                        ],
+                        correct: 1,
+                        explain: "Luar biasa! Tahun Baru Imlek dirayakan oleh umat Khonghucu yang beribadah di Kelenteng."
+                    }
+                ]
+            },
+            {
+                title: "👑 Ruang 3: 3D Stumble Guys Arena Persatuan",
+                tpCode: "TP 4",
+                tpDesc: "TP 4: Menunjukkan sikap menghargai dan perilaku toleransi terhadap keberagaman identitas dalam kehidupan sehari-hari.",
+                hint: "Geser karakter chubby ke Kiri/Kanan atau Lompat melewati palang berputar dan bola rintangan 3D untuk mencapai 3 Gerbang Mahkota emas!",
+                lockCode: ["5", "1", "6"],
+                questions: [
+                    {
+                        badge: "Mahkota 1 • TP 4",
+                        tpIdx: 3,
+                        story: "Saat jam istirahat, Siti membawa bekal makanan khas daerahnya yang aromanya cukup tajam. Seorang teman menutup hidung sambil mengejek makanan tersebut.",
+                        prompt: "Sikap terbaik yang mencerminkan penghargaan terhadap keberagaman budaya adalah...",
+                        options: [
+                            "Ikut mengejek bau makanan bekal Siti",
+                            "Menegur teman dengan sopan agar tidak mencela makanan daerah lain dan tetap menemani Siti",
+                            "Meminta Siti membuang bekal makanannya",
+                            "Menjauhi Siti selama jam istirahat"
+                        ],
+                        correct: 1,
+                        explain: "Bijaksana! Menghargai kuliner khas daerah teman adalah wujud nyata menghormati identitas budaya orang lain."
+                    },
+                    {
+                        badge: "Mahkota 2 • TP 4",
+                        tpIdx: 3,
+                        story: "Ketika membacakan puisi di depan kelas, logat daerah bicara Frans terdengar sangat kental sehingga beberapa siswa mulai berbisik dan tertawa kecil.",
+                        prompt: "Tindakan yang paling tepat untuk menjaga kerukunan di kelas adalah...",
+                        options: [
+                            "Mendengarkan dengan tenang, memberi tepuk tangan apresiasi, dan mengingatkan teman agar tidak mengejek",
+                            "Ikut menirukan logat bicara Frans sambil tertawa",
+                            "Menyuruh Frans berhenti membaca puisi",
+                            "Melarang Frans berbicara menggunakan logat daerahnya"
+                        ],
+                        correct: 0,
+                        explain: "Tepat sekali! Menghormati logat bicara teman mencegah perundungan dan mempererat persahabatan."
+                    },
+                    {
+                        badge: "Mahkota 3 • TP 4",
+                        tpIdx: 3,
+                        story: "Kelompok belajarmu berencana mengerjakan tugas pada hari Minggu pukul 09.00 pagi, tetapi seorang anggota kelompok harus pergi beribadah ke Gereja hingga pukul 10.30.",
+                        prompt: "Keputusan kelompok yang paling adil dan toleran adalah...",
+                        options: [
+                            "Mengeluarkan teman tersebut dari kelompok",
+                            "Menggeser jadwal kerja kelompok menjadi pukul 11.00 setelah teman selesai beribadah",
+                            "Memaksanya tidak usah beribadah demi tugas sekolah",
+                            "Membatalkan tugas kelompok selamanya"
+                        ],
+                        correct: 1,
+                        explain: "Sempurna! Memberi kesempatan teman menjalankan ibadahnya terlebih dahulu adalah wujud toleransi antarumat beragama."
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           STATE UTAMA APLIKASI
+           ===================================================================== */
+        const state = {
+            studentName: "",
+            roomIdx: 0,
+            digitsUnlocked: [false, false, false],
+            roomsCompleted: [false, false, false],
+            tpFirstTry: [true, true, true, true],
+            animId: null,
+            modalOpen: false
+        };
+
+        const keys = {};
+        window.addEventListener("keydown", (e) => {
+            keys[e.code] = true;
+            if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code) && !state.modalOpen && state.studentName) {
+                if (document.activeElement.tagName !== "INPUT") e.preventDefault();
+            }
+        });
+        window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+        /* =====================================================================
+           NAVIGASI LAYAR & MODAL
+           ===================================================================== */
+        function startAdventure() {
+            const val = document.getElementById("input-student-name").value.trim();
+            const warn = document.getElementById("lobby-warning");
+
+            if (!val) {
+                warn.classList.remove("hidden");
+                return;
+            }
+            warn.classList.add("hidden");
+
+            state.studentName = val;
+            state.roomIdx = 0;
+            state.digitsUnlocked = [false, false, false];
+            state.roomsCompleted = [false, false, false];
+            state.tpFirstTry = [true, true, true, true];
+
+            document.getElementById("hud-name").textContent = state.studentName;
+            document.getElementById("screen-lobby").classList.add("hidden");
+            document.getElementById("screen-final").classList.add("hidden");
+            document.getElementById("screen-game").classList.remove("hidden");
+
+            loadRoom(0);
+        }
+
+        function returnToLobby() {
+            stopLoop();
+            document.getElementById("screen-game").classList.add("hidden");
+            document.getElementById("screen-final").classList.add("hidden");
+            document.getElementById("screen-lobby").classList.remove("hidden");
+        }
+
+        function openMaterialModal() {
+            state.modalOpen = true;
+            document.getElementById("modal-material").classList.remove("hidden");
+        }
+
+        function closeMaterialModal() {
+            state.modalOpen = false;
+            document.getElementById("modal-material").classList.add("hidden");
+        }
+
+        function toggleHint() {
+            document.getElementById("hint-container").classList.toggle("hidden");
+        }
+
+        function stopLoop() {
+            if (state.animId) {
+                cancelAnimationFrame(state.animId);
+                state.animId = null;
+            }
+        }
+
+        function updateHud() {
+            const rIdx = state.roomIdx;
+            const room = ROOMS[rIdx];
+            const count = state.digitsUnlocked.filter(Boolean).length;
+            const totalDone = (rIdx * 3) + count;
+
+            document.getElementById("overall-progress").style.width = `${Math.round((totalDone / 9) * 100)}%`;
+
+            for (let i = 0; i < 3; i++) {
+                const tab = document.getElementById(`tab-r${i}`);
+                tab.className = "r-tab";
+                if (state.roomsCompleted[i]) tab.classList.add("done");
+                if (i === rIdx) tab.classList.add("active");
+            }
+
+            document.getElementById("banner-tp-code").textContent = `TUJUAN PEMBELAJARAN YANG DICAPAI: ${room.tpCode}`;
+            document.getElementById("banner-tp-desc").textContent = room.tpDesc;
+            document.getElementById("room-title").textContent = room.title;
+            document.getElementById("hud-step-info").textContent = `Terkumpul: ${count} / 3 Digit`;
+            document.getElementById("hint-container").innerHTML = `💡 <strong>Petunjuk:</strong> ${room.hint}`;
+
+            for (let i = 0; i < 3; i++) {
+                const slot = document.getElementById(`slot-${i}`);
+                if (state.digitsUnlocked[i]) {
+                    slot.classList.add("unlocked");
+                    slot.textContent = room.lockCode[i];
+                } else {
+                    slot.classList.remove("unlocked");
+                    slot.textContent = "?";
+                }
+            }
+        }
+
+        function loadRoom(rIdx) {
+            stopLoop();
+            state.roomIdx = rIdx;
+            state.digitsUnlocked = [false, false, false];
+            state.modalOpen = false;
+            document.getElementById("hint-container").classList.add("hidden");
+
+            const fb = document.getElementById("stage-feedback");
+            fb.className = "feedback-panel hidden";
+            fb.innerHTML = "";
+
+            updateHud();
+
+            if (rIdx === 0) initRobloxObby3D();
+            else if (rIdx === 1) initMazeChase3D();
+            else if (rIdx === 2) initStumbleGuys3D();
+        }
+
+        /* =====================================================================
+           MODAL PERTANYAAN SAAT MENYENTUH CHECKPOINT / KRISTAL / MAHKOTA
+           ===================================================================== */
+        function openQuestionModal(qIndex) {
+            state.modalOpen = true;
+            sfxCollect();
+
+            const room = ROOMS[state.roomIdx];
+            const q = room.questions[qIndex];
+
+            document.getElementById("q-modal-title").textContent = `🎁 Tantangan Ke-${qIndex + 1} Terbuka!`;
+            document.getElementById("q-modal-tp").textContent = q.badge;
+            document.getElementById("q-modal-story").textContent = q.story;
+            document.getElementById("q-modal-prompt").textContent = q.prompt;
+
+            const fb = document.getElementById("q-modal-feedback");
+            fb.className = "feedback-panel hidden";
+            fb.innerHTML = "";
+
+            const contBtn = document.getElementById("q-modal-continue");
+            contBtn.classList.add("hidden");
+
+            const optWrap = document.getElementById("q-modal-options");
+            optWrap.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+                btn.onclick = () => {
+                    // Kunci semua tombol pilihan segera setelah siswa memilih 1 jawaban (hanya 1x kesempatan)
+                    const allButtons = Array.from(optWrap.children);
+                    allButtons.forEach(b => b.disabled = true);
+
+                    state.digitsUnlocked[qIndex] = true;
+                    updateHud();
+                    const digit = room.lockCode[qIndex];
+
+                    if (idx === q.correct) {
+                        sfxWin();
+                        btn.classList.add("correct");
+
+                        fb.className = "feedback-panel ok";
+                        fb.innerHTML = `✅ <strong>Jawaban Tepat! Digit Kode ke-${qIndex + 1} Terbuka: [ ${digit} ]</strong><br>${q.explain}`;
+                    } else {
+                        sfxWrong();
+                        btn.classList.add("wrong");
+                        if (allButtons[q.correct]) {
+                            allButtons[q.correct].classList.add("correct");
+                        }
+                        state.tpFirstTry[q.tpIdx] = false;
+
+                        fb.className = "feedback-panel retry";
+                        fb.innerHTML = `❌ <strong>Jawaban Kurang Tepat (Kesempatan Menjawab 1x Telah Digunakan).</strong><br>Jawaban yang benar ditandai warna hijau di atas. ${q.explain}<br><strong>Digit Kode ke-${qIndex + 1} tetap terbuka: [ ${digit} ]</strong> untuk melanjutkan perjalanan.`;
+                    }
+
+                    contBtn.classList.remove("hidden");
+                };
+                optWrap.appendChild(btn);
+            });
+
+            document.getElementById("modal-question").classList.remove("hidden");
+        }
+
+        function closeQuestionModal() {
+            state.modalOpen = false;
+            document.getElementById("modal-question").classList.add("hidden");
+
+            if (state.digitsUnlocked.every(Boolean)) {
+                stopLoop();
+                showRoomPadlock();
+            }
+        }
+
+        /* =====================================================================
+           GEMBOK PINTU 3 DIGIT DI AKHIR SETIAP RUANGAN
+           ===================================================================== */
+        function showRoomPadlock() {
+            const room = ROOMS[state.roomIdx];
+            const container = document.getElementById("stage-content");
+            container.innerHTML = `
+                <div class="padlock-panel">
+                    <div style="font-size: 2.6rem;">🔐</div>
+                    <h3 style="color: #92400E; font-size: 1.3rem; margin: 6px 0;">Pintu ${room.title} Terkunci!</h3>
+                    <p style="color: #451A03; font-weight: 700; max-width: 560px; margin: 0 auto;">
+                        Kamu sudah mengumpulkan 3 digit kode rahasia (<strong>${room.lockCode.join(" - ")}</strong>). Masukkan kode tersebut di bawah ini untuk membuka kunci pintu!
+                    </p>
+                    <div class="padlock-inputs">
+                        <input type="text" maxlength="1" inputmode="numeric" id="lock-in-0" oninput="focusNextLock(0)">
+                        <input type="text" maxlength="1" inputmode="numeric" id="lock-in-1" oninput="focusNextLock(1)">
+                        <input type="text" maxlength="1" inputmode="numeric" id="lock-in-2">
+                    </div>
+                    <button class="btn btn-primary" onclick="checkPadlock()">
+                        🔓 Buka Kunci Pintu Ruangan
+                    </button>
+                </div>
+            `;
+        }
+
+        function focusNextLock(idx) {
+            const el = document.getElementById(`lock-in-${idx}`);
+            if (el && el.value.length === 1 && idx < 2) {
+                document.getElementById(`lock-in-${idx + 1}`).focus();
+            }
+        }
+
+        function checkPadlock() {
+            const room = ROOMS[state.roomIdx];
+            const entered = [0, 1, 2].map(i => document.getElementById(`lock-in-${i}`).value.trim()).join("");
+            const fb = document.getElementById("stage-feedback");
+
+            if (entered === room.lockCode.join("")) {
+                sfxWin();
+                state.roomsCompleted[state.roomIdx] = true;
+                fb.className = "feedback-panel ok";
+
+                if (state.roomIdx < 2) {
+                    fb.innerHTML = `🔓 <strong>Kunci Pintu Terbuka!</strong> Selamat, kamu berhasil menyelesaikan ${room.title}. Bersiap menuju dunia 3D berikutnya...`;
+                    setTimeout(() => {
+                        loadRoom(state.roomIdx + 1);
+                    }, 1300);
+                } else {
+                    fb.innerHTML = `🏆 <strong>SELAMAT!</strong> Gerbang terakhir terbuka! Kamu berhasil melarikan diri dari seluruh ruang misteri 3D!`;
+                    launchConfetti();
+                    setTimeout(() => {
+                        renderFinalReport();
+                    }, 1400);
+                }
+            } else {
+                sfxWrong();
+                fb.className = "feedback-panel retry";
+                fb.innerHTML = `❌ <strong>Kode gembok belum sesuai.</strong> Periksa 3 angka berwarna kuning emas di panel bagian atas layar!`;
+            }
+        }
+
+        /* =====================================================================
+           Helper Gambar Kubus 3D Perspektif (Untuk Roblox Obby & Stumble Guys)
+           ===================================================================== */
+        function project3D(x, y, z, camX, camY, camZ, W, H) {
+            const dz = z - camZ;
+            if (dz <= 0.4) return null;
+            const fov = 360;
+            const scale = fov / dz;
+            return {
+                sx: W / 2 + (x - camX) * scale,
+                sy: H / 2 - (y - camY) * scale,
+                scale: scale
+            };
+        }
+
+        function drawBox3D(ctx, cx, cy, cz, w, h, d, colors, cam, W, H) {
+            const hw = w / 2, hh = h / 2, hd = d / 2;
+            const corners = [
+                project3D(cx - hw, cy + hh, cz - hd, cam.x, cam.y, cam.z, W, H), // 0: front-top-left
+                project3D(cx + hw, cy + hh, cz - hd, cam.x, cam.y, cam.z, W, H), // 1: front-top-right
+                project3D(cx + hw, cy - hh, cz - hd, cam.x, cam.y, cam.z, W, H), // 2: front-bot-right
+                project3D(cx - hw, cy - hh, cz - hd, cam.x, cam.y, cam.z, W, H), // 3: front-bot-left
+                project3D(cx - hw, cy + hh, cz + hd, cam.x, cam.y, cam.z, W, H), // 4: back-top-left
+                project3D(cx + hw, cy + hh, cz + hd, cam.x, cam.y, cam.z, W, H), // 5: back-top-right
+                project3D(cx + hw, cy - hh, cz + hd, cam.x, cam.y, cam.z, W, H), // 6: back-bot-right
+                project3D(cx - hw, cy - hh, cz + hd, cam.x, cam.y, cam.z, W, H)  // 7: back-bot-left
+            ];
+            if (corners.some(c => !c)) return;
+
+            // Sisi Atas
+            ctx.fillStyle = colors.top;
+            ctx.beginPath();
+            ctx.moveTo(corners[0].sx, corners[0].sy);
+            ctx.lineTo(corners[1].sx, corners[1].sy);
+            ctx.lineTo(corners[5].sx, corners[5].sy);
+            ctx.lineTo(corners[4].sx, corners[4].sy);
+            ctx.closePath();
+            ctx.fill();
+
+            // Sisi Samping (Kiri atau Kanan tergantung posisi kamera)
+            if (cx < cam.x) {
+                ctx.fillStyle = colors.side;
+                ctx.beginPath();
+                ctx.moveTo(corners[1].sx, corners[1].sy);
+                ctx.lineTo(corners[5].sx, corners[5].sy);
+                ctx.lineTo(corners[6].sx, corners[6].sy);
+                ctx.lineTo(corners[2].sx, corners[2].sy);
+                ctx.closePath();
+                ctx.fill();
+            } else {
+                ctx.fillStyle = colors.side;
+                ctx.beginPath();
+                ctx.moveTo(corners[0].sx, corners[0].sy);
+                ctx.lineTo(corners[4].sx, corners[4].sy);
+                ctx.lineTo(corners[7].sx, corners[7].sy);
+                ctx.lineTo(corners[3].sx, corners[3].sy);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Sisi Depan
+            ctx.fillStyle = colors.front;
+            ctx.beginPath();
+            ctx.moveTo(corners[0].sx, corners[0].sy);
+            ctx.lineTo(corners[1].sx, corners[1].sy);
+            ctx.lineTo(corners[2].sx, corners[2].sy);
+            ctx.lineTo(corners[3].sx, corners[3].sy);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(15,23,42,0.28)";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+        }
+
+        /* =====================================================================
+           RUANG 1: 3D ROBLOX OBBY NUSANTARA (TP 1 & TP 2)
+           ===================================================================== */
+        const obby = {
+            player: { x: 0, y: 0, z: 2, vy: 0, grounded: true, walkPhase: 0 },
+            touch: { left: false, right: false, forward: false, back: false },
+            platforms: [],
+            checkpoints: []
+        };
+
+        function initRobloxObby3D() {
+            obby.player = { x: 0, y: 0, z: 2, vy: 0, grounded: true, walkPhase: 0 };
+            obby.touch = { left: false, right: false, forward: false, back: false };
+
+            // Deretan pulau balok 3D melayang di langit Nusantara
+            obby.platforms = [
+                { x: 0, y: -0.4, z: 3.5, w: 4.2, h: 0.8, d: 6.5, c: { top: "#38BDF8", front: "#0284C7", side: "#0369A1" } },
+                { x: -1.1, y: 0.1, z: 9.5, w: 3.0, h: 0.8, d: 3.5, c: { top: "#FBBF24", front: "#D97706", side: "#B45309" } },
+                { x: 1.0, y: 0.5, z: 14.5, w: 3.2, h: 0.8, d: 3.6, c: { top: "#34D399", front: "#059669", side: "#047857" } },
+                // Checkpoint 1 Island
+                { x: 0, y: 0.8, z: 20.5, w: 4.6, h: 0.9, d: 5.0, c: { top: "#FDE047", front: "#EAB308", side: "#CA8A04" } },
+                { x: -1.2, y: 1.2, z: 26.5, w: 3.0, h: 0.8, d: 3.6, c: { top: "#F472B6", front: "#DB2777", side: "#BE185D" } },
+                { x: 1.2, y: 1.6, z: 32.0, w: 3.0, h: 0.8, d: 3.6, c: { top: "#60A5FA", front: "#2563EB", side: "#1D4ED8" } },
+                // Checkpoint 2 Island
+                { x: 0, y: 2.0, z: 38.0, w: 4.6, h: 0.9, d: 5.0, c: { top: "#FDE047", front: "#EAB308", side: "#CA8A04" } },
+                { x: 0, y: 2.4, z: 44.0, w: 3.2, h: 0.8, d: 3.8, c: { top: "#A78BFA", front: "#7C3AED", side: "#6D28D9" } },
+                // Checkpoint 3 Island
+                { x: 0, y: 2.8, z: 50.5, w: 5.0, h: 1.0, d: 5.5, c: { top: "#FDE047", front: "#EAB308", side: "#CA8A04" } }
+            ];
+
+            obby.checkpoints = [
+                { x: 0, y: 1.25, z: 20.5, qIdx: 0, collected: false },
+                { x: 0, y: 2.45, z: 38.0, qIdx: 1, collected: false },
+                { x: 0, y: 3.25, z: 50.5, qIdx: 2, collected: false }
+            ];
+
+            const container = document.getElementById("stage-content");
+            container.innerHTML = `
+                <div class="arcade-layout">
+                    <div class="canvas-box">
+                        <canvas id="obby-canvas" class="game-canvas" width="560" height="390"></canvas>
+                    </div>
+                    <div class="control-panel">
+                        <h4 style="color: #1E3A8A; font-size: 1.05rem;">🟦 Kontrol 3D Roblox Obby:</h4>
+                        <p style="font-size: 0.9rem; color: #334155; font-weight: 600;">
+                            Lompati pulau balok melayang menuju <strong>3 Pos Checkpoint Emas</strong>. Jika terjatuh ke awan, avatar otomatis kembali ke pulau terakhir dengan aman!
+                        </p>
+                        <div class="touch-pad-grid">
+                            <div></div>
+                            <button class="ctrl-btn" onmousedown="obby.touch.forward=true" onmouseup="obby.touch.forward=false" onmouseleave="obby.touch.forward=false" ontouchstart="obby.touch.forward=true" ontouchend="obby.touch.forward=false">⬆️ Maju</button>
+                            <button class="ctrl-btn jump" onclick="obbyJump()">🦘 LOMPAT</button>
+                            <button class="ctrl-btn" onmousedown="obby.touch.left=true" onmouseup="obby.touch.left=false" onmouseleave="obby.touch.left=false" ontouchstart="obby.touch.left=true" ontouchend="obby.touch.left=false">⬅️ Kiri</button>
+                            <button class="ctrl-btn" onmousedown="obby.touch.back=true" onmouseup="obby.touch.back=false" onmouseleave="obby.touch.back=false" ontouchstart="obby.touch.back=true" ontouchend="obby.touch.back=false">⬇️ Mundur</button>
+                            <button class="ctrl-btn" onmousedown="obby.touch.right=true" onmouseup="obby.touch.right=false" onmouseleave="obby.touch.right=false" ontouchstart="obby.touch.right=true" ontouchend="obby.touch.right=false">➡️ Kanan</button>
+                        </div>
+                        <div style="text-align: center; font-size: 0.83rem; color: #475569; font-weight: 700;">
+                            Keyboard: Panah / WASD untuk bergerak • Spasi untuk Lompat
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            obbyLoop();
+        }
+
+        function obbyJump() {
+            if (state.roomIdx !== 0 || state.modalOpen) return;
+            if (obby.player.grounded) {
+                obby.player.vy = 0.25;
+                obby.player.grounded = false;
+                sfxJump();
+            }
+        }
+
+        function obbyLoop() {
+            if (state.roomIdx !== 0) return;
+            const canvas = document.getElementById("obby-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width, H = canvas.height;
+
+            if (!state.modalOpen) {
+                const speed = 0.11;
+                let moved = false;
+                if (keys["ArrowLeft"] || keys["KeyA"] || obby.touch.left) { obby.player.x -= speed; moved = true; }
+                if (keys["ArrowRight"] || keys["KeyD"] || obby.touch.right) { obby.player.x += speed; moved = true; }
+                if (keys["ArrowUp"] || keys["KeyW"] || obby.touch.forward) { obby.player.z += speed; moved = true; }
+                if (keys["ArrowDown"] || keys["KeyS"] || obby.touch.back) { obby.player.z -= speed; moved = true; }
+                if (keys["Space"]) obbyJump();
+
+                if (moved) obby.player.walkPhase += 0.25;
+
+                // Gravitasi & Pijakan Pulau
+                obby.player.vy -= 0.013;
+                obby.player.y += obby.player.vy;
+                obby.player.grounded = false;
+
+                for (const p of obby.platforms) {
+                    const topY = p.y + p.h / 2;
+                    const inX = Math.abs(obby.player.x - p.x) <= p.w / 2 + 0.35;
+                    const inZ = Math.abs(obby.player.z - p.z) <= p.d / 2 + 0.35;
+                    if (inX && inZ && obby.player.vy <= 0 && obby.player.y >= topY - 0.35 && obby.player.y <= topY + 0.25) {
+                        obby.player.y = topY;
+                        obby.player.vy = 0;
+                        obby.player.grounded = true;
+                    }
+                }
+
+                // Jika jatuh ke awan, respawn di checkpoint terakhir yang dicapai
+                if (obby.player.y < -4) {
+                    const lastDone = [...obby.checkpoints].reverse().find(c => c.collected);
+                    if (lastDone) {
+                        obby.player.x = lastDone.x;
+                        obby.player.y = lastDone.y + 0.4;
+                        obby.player.z = lastDone.z;
+                    } else {
+                        obby.player.x = 0;
+                        obby.player.y = 0.2;
+                        obby.player.z = 2;
+                    }
+                    obby.player.vy = 0;
+                }
+
+                // Cek tabrakan dengan Pos Checkpoint Emas
+                for (const cp of obby.checkpoints) {
+                    if (!cp.collected) {
+                        const dist = Math.hypot(obby.player.x - cp.x, obby.player.z - cp.z);
+                        if (dist < 1.3 && Math.abs(obby.player.y - cp.y) < 1.5) {
+                            cp.collected = true;
+                            openQuestionModal(cp.qIdx);
+                        }
+                    }
+                }
+            }
+
+            // Gambar Langit Biru Roblox & Awan
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+            skyGrad.addColorStop(0, "#0284C7");
+            skyGrad.addColorStop(1, "#BAE6FD");
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Matahari & Awan Dekoratif
+            ctx.fillStyle = "#FDE047";
+            ctx.beginPath();
+            ctx.arc(480, 62, 34, 0, Math.PI * 2);
+            ctx.fill();
+
+            const cam = {
+                x: obby.player.x * 0.65,
+                y: obby.player.y + 2.6,
+                z: obby.player.z - 5.2
+            };
+
+            // Urutkan objek 3D dari terjauh ke terdekat (Painter's Algorithm)
+            const renderList = [];
+            obby.platforms.forEach(p => {
+                renderList.push({ z: p.z, draw: () => drawBox3D(ctx, p.x, p.y, p.z, p.w, p.h, p.d, p.c, cam, W, H) });
+            });
+
+            obby.checkpoints.forEach((cp, idx) => {
+                renderList.push({
+                    z: cp.z,
+                    draw: () => {
+                        const cObj = cp.collected
+                            ? { top: "#34D399", front: "#059669", side: "#047857" }
+                            : { top: "#FEF08A", front: "#F59E0B", side: "#B45309" };
+                        drawBox3D(ctx, cp.x, cp.y + 0.5, cp.z, 0.9, 1.0, 0.9, cObj, cam, W, H);
+                        const pt = project3D(cp.x, cp.y + 1.35, cp.z, cam.x, cam.y, cam.z, W, H);
+                        if (pt) {
+                            ctx.fillStyle = "#0F172A";
+                            ctx.font = `bold ${Math.max(12, Math.min(20, pt.scale * 0.35))}px sans-serif`;
+                            ctx.textAlign = "center";
+                            ctx.fillText(cp.collected ? "✅ POS " + (idx + 1) : "⭐ POS " + (idx + 1), pt.sx, pt.sy);
+                        }
+                    }
+                });
+            });
+
+            // Avatar Blocky Gaya Roblox
+            renderList.push({
+                z: obby.player.z,
+                draw: () => {
+                    const px = obby.player.x;
+                    const py = obby.player.y;
+                    const pz = obby.player.z;
+                    const legSwing = obby.player.grounded ? Math.sin(obby.player.walkPhase) * 0.14 : 0.12;
+
+                    // Kaki Kiri & Kanan (Celana Biru Tua)
+                    drawBox3D(ctx, px - 0.18, py + 0.3, pz + legSwing, 0.28, 0.6, 0.28, { top: "#1E40AF", front: "#1D4ED8", side: "#1E3A8A" }, cam, W, H);
+                    drawBox3D(ctx, px + 0.18, py + 0.3, pz - legSwing, 0.28, 0.6, 0.28, { top: "#1E40AF", front: "#1D4ED8", side: "#1E3A8A" }, cam, W, H);
+                    // Badan (Kaos Merah Putih Nusantara)
+                    drawBox3D(ctx, px, py + 0.92, pz, 0.68, 0.68, 0.36, { top: "#EF4444", front: "#DC2626", side: "#B91C1C" }, cam, W, H);
+                    // Tangan Kiri & Kanan
+                    drawBox3D(ctx, px - 0.48, py + 0.92, pz - legSwing, 0.24, 0.64, 0.26, { top: "#FDE047", front: "#FACC15", side: "#EAB308" }, cam, W, H);
+                    drawBox3D(ctx, px + 0.48, py + 0.92, pz + legSwing, 0.24, 0.64, 0.26, { top: "#FDE047", front: "#FACC15", side: "#EAB308" }, cam, W, H);
+                    // Kepala Blocky Kuning Khas Roblox
+                    drawBox3D(ctx, px, py + 1.52, pz, 0.5, 0.48, 0.48, { top: "#FEF08A", front: "#FDE047", side: "#EAB308" }, cam, W, H);
+                }
+            });
+
+            renderList.sort((a, b) => b.z - a.z);
+            renderList.forEach(item => item.draw());
+
+            state.animId = requestAnimationFrame(obbyLoop);
+        }
+
+        /* =====================================================================
+           RUANG 2: 3D MAZE CHASE HARMONI (FIRST-PERSON 3D RAYCASTING + RADAR)
+           ===================================================================== */
+        const maze3D = {
+            map: [
+                [1,1,1,1,1,1,1,1,1,1,1],
+                [1,0,0,0,1,0,0,0,0,0,1],
+                [1,0,1,0,1,0,1,1,1,0,1],
+                [1,0,1,0,0,0,0,0,1,0,1],
+                [1,0,1,1,1,2,1,0,1,0,1],
+                [1,0,0,0,0,0,1,0,0,0,1],
+                [1,2,1,0,1,0,1,1,1,0,1],
+                [1,0,0,0,1,0,0,0,0,0,1],
+                [1,0,1,1,1,2,1,0,1,0,1],
+                [1,0,0,0,0,0,0,0,1,0,1],
+                [1,1,1,1,1,1,1,1,1,1,1]
+            ],
+            player: { x: 1.5, y: 1.5, angle: 0 },
+            crystals: [],
+            touch: { forward: false, back: false, left: false, right: false }
+        };
+
+        function initMazeChase3D() {
+            maze3D.player = { x: 1.5, y: 1.5, angle: 0 };
+            maze3D.crystals = [
+                { x: 9.5, y: 1.5, qIdx: 0, collected: false },
+                { x: 5.5, y: 5.5, qIdx: 1, collected: false },
+                { x: 1.5, y: 9.5, qIdx: 2, collected: false }
+            ];
+            maze3D.touch = { forward: false, back: false, left: false, right: false };
+
+            const container = document.getElementById("stage-content");
+            container.innerHTML = `
+                <div class="arcade-layout">
+                    <div class="canvas-box">
+                        <canvas id="maze3d-canvas" class="game-canvas" width="560" height="390"></canvas>
+                    </div>
+                    <div class="control-panel">
+                        <h4 style="color: #1E3A8A; font-size: 1.05rem;">🔮 Kontrol 3D Maze Chase:</h4>
+                        <p style="font-size: 0.9rem; color: #334155; font-weight: 600;">
+                            Susuri koridor labirin 3D (lihat <strong>Radar Mini-Map</strong> di pojok kanan atas layar 3D) dengan santai untuk menemukan dan mengambil <strong>3 Kristal Cahaya (💎)</strong>!
+                        </p>
+                        <div class="touch-pad-grid">
+                            <div></div>
+                            <button class="ctrl-btn" onmousedown="maze3D.touch.forward=true" onmouseup="maze3D.touch.forward=false" onmouseleave="maze3D.touch.forward=false" ontouchstart="maze3D.touch.forward=true" ontouchend="maze3D.touch.forward=false">⬆️ Maju</button>
+                            <div></div>
+                            <button class="ctrl-btn" onmousedown="maze3D.touch.left=true" onmouseup="maze3D.touch.left=false" onmouseleave="maze3D.touch.left=false" ontouchstart="maze3D.touch.left=true" ontouchend="maze3D.touch.left=false">↪️ Putar Kiri</button>
+                            <button class="ctrl-btn" onmousedown="maze3D.touch.back=true" onmouseup="maze3D.touch.back=false" onmouseleave="maze3D.touch.back=false" ontouchstart="maze3D.touch.back=true" ontouchend="maze3D.touch.back=false">⬇️ Mundur</button>
+                            <button class="ctrl-btn" onmousedown="maze3D.touch.right=true" onmouseup="maze3D.touch.right=false" onmouseleave="maze3D.touch.right=false" ontouchstart="maze3D.touch.right=true" ontouchend="maze3D.touch.right=false">↩️ Putar Kanan</button>
+                        </div>
+                        <div style="text-align: center; font-size: 0.83rem; color: #475569; font-weight: 700;">
+                            Keyboard: Panah Atas/Bawah (Maju/Mundur) • Panah Kiri/Kanan (Putar)
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            mazeChaseLoop();
+        }
+
+        function canMoveMaze3D(nx, ny) {
+            const pad = 0.24;
+            const checks = [
+                [nx - pad, ny - pad],
+                [nx + pad, ny - pad],
+                [nx - pad, ny + pad],
+                [nx + pad, ny + pad]
+            ];
+            return checks.every(([cx, cy]) => {
+                const gx = Math.floor(cx);
+                const gy = Math.floor(cy);
+                return gy >= 0 && gy < 11 && gx >= 0 && gx < 11 && maze3D.map[gy][gx] === 0;
+            });
+        }
+
+        function mazeChaseLoop() {
+            if (state.roomIdx !== 1) return;
+            const canvas = document.getElementById("maze3d-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width, H = canvas.height;
+
+            if (!state.modalOpen) {
+                const rotSpeed = 0.048;
+                const moveSpeed = 0.065;
+
+                if (keys["ArrowLeft"] || keys["KeyA"] || maze3D.touch.left) maze3D.player.angle -= rotSpeed;
+                if (keys["ArrowRight"] || keys["KeyD"] || maze3D.touch.right) maze3D.player.angle += rotSpeed;
+
+                let dx = 0, dy = 0;
+                if (keys["ArrowUp"] || keys["KeyW"] || maze3D.touch.forward) {
+                    dx += Math.cos(maze3D.player.angle) * moveSpeed;
+                    dy += Math.sin(maze3D.player.angle) * moveSpeed;
+                }
+                if (keys["ArrowDown"] || keys["KeyS"] || maze3D.touch.back) {
+                    dx -= Math.cos(maze3D.player.angle) * moveSpeed;
+                    dy -= Math.sin(maze3D.player.angle) * moveSpeed;
+                }
+
+                if (canMoveMaze3D(maze3D.player.x + dx, maze3D.player.y)) maze3D.player.x += dx;
+                if (canMoveMaze3D(maze3D.player.x, maze3D.player.y + dy)) maze3D.player.y += dy;
+
+                // Cek ambil Kristal Cahaya
+                for (const cr of maze3D.crystals) {
+                    if (!cr.collected && Math.hypot(maze3D.player.x - cr.x, maze3D.player.y - cr.y) < 0.55) {
+                        cr.collected = true;
+                        openQuestionModal(cr.qIdx);
+                    }
+                }
+            }
+
+            // Render Langit-Langit & Lantai 3D
+            ctx.fillStyle = "#1E1B4B";
+            ctx.fillRect(0, 0, W, H / 2);
+            ctx.fillStyle = "#334155";
+            ctx.fillRect(0, H / 2, W, H / 2);
+
+            // Raycasting 3D Dinding Labirin
+            const numRays = 140;
+            const fov = Math.PI / 3;
+            const zBuffer = new Array(numRays);
+
+            for (let i = 0; i < numRays; i++) {
+                const rayAngle = (maze3D.player.angle - fov / 2) + (i / numRays) * fov;
+                const sin = Math.sin(rayAngle);
+                const cos = Math.cos(rayAngle);
+
+                let dist = 0;
+                let hitType = 1;
+                while (dist < 14) {
+                    dist += 0.04;
+                    const rx = Math.floor(maze3D.player.x + cos * dist);
+                    const ry = Math.floor(maze3D.player.y + sin * dist);
+                    if (ry < 0 || ry >= 11 || rx < 0 || rx >= 11 || maze3D.map[ry][rx] > 0) {
+                        hitType = (ry >= 0 && ry < 11 && rx >= 0 && rx < 11) ? maze3D.map[ry][rx] : 1;
+                        break;
+                    }
+                }
+
+                const correctedDist = dist * Math.cos(rayAngle - maze3D.player.angle);
+                zBuffer[i] = correctedDist;
+
+                const wallH = Math.min(H, (H * 0.92) / Math.max(0.2, correctedDist));
+                const shade = Math.max(0.25, 1 - correctedDist / 12);
+
+                if (hitType === 2) {
+                    ctx.fillStyle = `rgb(${Math.round(245 * shade)}, ${Math.round(158 * shade)}, ${Math.round(11 * shade)})`;
+                } else {
+                    ctx.fillStyle = `rgb(${Math.round(37 * shade)}, ${Math.round(99 * shade)}, ${Math.round(235 * shade)})`;
+                }
+
+                const sliceW = W / numRays + 1;
+                ctx.fillRect(i * (W / numRays), (H - wallH) / 2, sliceW, wallH);
+            }
+
+            // Render Sprite 3D (Kristal & Penjaga Merah)
+            // Render Sprite 3D (Kristal Cahaya)
+            const sprites = [];
+            maze3D.crystals.forEach((cr, idx) => {
+                if (!cr.collected) sprites.push({ x: cr.x, y: cr.y, icon: "💎", label: "K" + (idx + 1) });
+            });
+
+            sprites.sort((a, b) => {
+                const da = Math.hypot(a.x - maze3D.player.x, a.y - maze3D.player.y);
+                const db = Math.hypot(b.x - maze3D.player.x, b.y - maze3D.player.y);
+                return db - da;
+            });
+
+            sprites.forEach(sp => {
+                const dx = sp.x - maze3D.player.x;
+                const dy = sp.y - maze3D.player.y;
+                const dist = Math.hypot(dx, dy);
+                let angleDiff = Math.atan2(dy, dx) - maze3D.player.angle;
+                while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+                while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+
+                if (Math.abs(angleDiff) < fov * 0.65 && dist > 0.25) {
+                    const screenX = (0.5 + angleDiff / fov) * W;
+                    const rayIdx = Math.floor((screenX / W) * numRays);
+                    if (rayIdx >= 0 && rayIdx < numRays && dist < zBuffer[rayIdx]) {
+                        const spSize = Math.min(130, (H * 0.55) / dist);
+                        ctx.font = `${Math.round(spSize)}px sans-serif`;
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "middle";
+                        ctx.fillText(sp.icon, screenX, H / 2 + spSize * 0.12);
+                    }
+                }
+            });
+
+            // Mini-Map Radar di Pojok Kanan Atas
+            const mmSize = 110;
+            const cell = mmSize / 11;
+            const ox = W - mmSize - 12;
+            const oy = 12;
+
+            ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+            ctx.fillRect(ox - 4, oy - 4, mmSize + 8, mmSize + 8);
+            for (let r = 0; r < 11; r++) {
+                for (let c = 0; c < 11; c++) {
+                    ctx.fillStyle = maze3D.map[r][c] > 0 ? "#60A5FA" : "#1E293B";
+                    ctx.fillRect(ox + c * cell, oy + r * cell, cell - 1, cell - 1);
+                }
+            }
+            // Titik Kristal di Radar
+            maze3D.crystals.forEach(cr => {
+                if (!cr.collected) {
+                    ctx.fillStyle = "#FBBF24";
+                    ctx.beginPath();
+                    ctx.arc(ox + cr.x * cell, oy + cr.y * cell, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+            // Titik & Arah Pandang Pemain di Radar
+            const px = ox + maze3D.player.x * cell;
+            const py = oy + maze3D.player.y * cell;
+            ctx.fillStyle = "#10B981";
+            ctx.beginPath();
+            ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#10B981";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px + Math.cos(maze3D.player.angle) * 9, py + Math.sin(maze3D.player.angle) * 9);
+            ctx.stroke();
+
+            state.animId = requestAnimationFrame(mazeChaseLoop);
+        }
+
+        /* =====================================================================
+           RUANG 3: 3D STUMBLE GUYS ARENA PERSATUAN (TP 4)
+           ===================================================================== */
+        const stumble = {
+            player: { x: 0, y: 0, z: 2, vy: 0, grounded: true, bounce: 0 },
+            touch: { left: false, right: false, forward: false, back: false },
+            spinners: [],
+            rollers: [],
+            gates: []
+        };
+
+        function initStumbleGuys3D() {
+            stumble.player = { x: 0, y: 0, z: 2, vy: 0, grounded: true, bounce: 0 };
+            stumble.touch = { left: false, right: false, forward: false, back: false };
+
+            stumble.spinners = [
+                { z: 11, angle: 0, speed: 0.045 },
+                { z: 27, angle: 1.5, speed: -0.05 },
+                { z: 43, angle: 0.8, speed: 0.055 }
+            ];
+
+            stumble.rollers = [
+                { x: -2, z: 15, dir: 1, speed: 0.055 },
+                { x: 2, z: 31, dir: -1, speed: 0.06 }
+            ];
+
+            stumble.gates = [
+                { z: 19, qIdx: 0, collected: false },
+                { z: 35, qIdx: 1, collected: false },
+                { z: 50, qIdx: 2, collected: false }
+            ];
+
+            const container = document.getElementById("stage-content");
+            container.innerHTML = `
+                <div class="arcade-layout">
+                    <div class="canvas-box">
+                        <canvas id="stumble-canvas" class="game-canvas" width="560" height="390"></canvas>
+                    </div>
+                    <div class="control-panel">
+                        <h4 style="color: #1E3A8A; font-size: 1.05rem;">👑 Kontrol 3D Stumble Guys Arena:</h4>
+                        <p style="font-size: 0.9rem; color: #334155; font-weight: 600;">
+                            Berlari melewati arena warna-warni, hindari <strong>Palang Berputar</strong> dan <strong>Bola Rintangan</strong>, lalu sentuh <strong>3 Gerbang Mahkota Emas</strong>!
+                        </p>
+                        <div class="touch-pad-grid">
+                            <div></div>
+                            <button class="ctrl-btn" onmousedown="stumble.touch.forward=true" onmouseup="stumble.touch.forward=false" onmouseleave="stumble.touch.forward=false" ontouchstart="stumble.touch.forward=true" ontouchend="stumble.touch.forward=false">⬆️ Lari Maju</button>
+                            <button class="ctrl-btn jump" onclick="stumbleJump()">🦘 LOMPAT</button>
+                            <button class="ctrl-btn" onmousedown="stumble.touch.left=true" onmouseup="stumble.touch.left=false" onmouseleave="stumble.touch.left=false" ontouchstart="stumble.touch.left=true" ontouchend="stumble.touch.left=false">⬅️ Kiri</button>
+                            <button class="ctrl-btn" onmousedown="stumble.touch.back=true" onmouseup="stumble.touch.back=false" onmouseleave="stumble.touch.back=false" ontouchstart="stumble.touch.back=true" ontouchend="stumble.touch.back=false">⬇️ Mundur</button>
+                            <button class="ctrl-btn" onmousedown="stumble.touch.right=true" onmouseup="stumble.touch.right=false" onmouseleave="stumble.touch.right=false" ontouchstart="stumble.touch.right=true" ontouchend="stumble.touch.right=false">➡️ Kanan</button>
+                        </div>
+                        <div style="text-align: center; font-size: 0.83rem; color: #475569; font-weight: 700;">
+                            Keyboard: Panah / WASD untuk berlari • Spasi untuk Lompat
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            stumbleLoop();
+        }
+
+        function stumbleJump() {
+            if (state.roomIdx !== 2 || state.modalOpen) return;
+            if (stumble.player.grounded) {
+                stumble.player.vy = 0.23;
+                stumble.player.grounded = false;
+                sfxJump();
+            }
+        }
+
+        function stumbleLoop() {
+            if (state.roomIdx !== 2) return;
+            const canvas = document.getElementById("stumble-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width, H = canvas.height;
+
+            if (!state.modalOpen) {
+                const speed = 0.12;
+                let moved = false;
+                if (keys["ArrowLeft"] || keys["KeyA"] || stumble.touch.left) { stumble.player.x = Math.max(-2.6, stumble.player.x - speed); moved = true; }
+                if (keys["ArrowRight"] || keys["KeyD"] || stumble.touch.right) { stumble.player.x = Math.min(2.6, stumble.player.x + speed); moved = true; }
+                if (keys["ArrowUp"] || keys["KeyW"] || stumble.touch.forward) { stumble.player.z += speed; moved = true; }
+                if (keys["ArrowDown"] || keys["KeyS"] || stumble.touch.back) { stumble.player.z = Math.max(1, stumble.player.z - speed); moved = true; }
+                if (keys["Space"]) stumbleJump();
+
+                if (moved) stumble.player.bounce += 0.28;
+
+                // Lompat
+                stumble.player.vy -= 0.013;
+                stumble.player.y += stumble.player.vy;
+                if (stumble.player.y <= 0) {
+                    stumble.player.y = 0;
+                    stumble.player.vy = 0;
+                    stumble.player.grounded = true;
+                }
+
+                // Update Palang Berputar 3D
+                stumble.spinners.forEach(sp => {
+                    sp.angle += sp.speed;
+                    const barX = Math.cos(sp.angle) * 1.6;
+                    if (Math.abs(stumble.player.z - sp.z) < 0.65 && stumble.player.y < 0.65 && Math.abs(stumble.player.x - barX) < 1.35) {
+                        sfxWrong();
+                        stumble.player.z = Math.max(1, stumble.player.z - 2.2);
+                    }
+                });
+
+                // Update Bola Penghalang Bergulir 3D
+                stumble.rollers.forEach(rl => {
+                    rl.x += rl.dir * rl.speed;
+                    if (rl.x > 2.4) rl.dir = -1;
+                    if (rl.x < -2.4) rl.dir = 1;
+                    if (Math.hypot(stumble.player.x - rl.x, stumble.player.z - rl.z) < 0.85 && stumble.player.y < 0.7) {
+                        sfxWrong();
+                        stumble.player.z = Math.max(1, stumble.player.z - 2.2);
+                    }
+                });
+
+                // Cek Gerbang Mahkota
+                stumble.gates.forEach(gt => {
+                    if (!gt.collected && Math.abs(stumble.player.z - gt.z) < 0.9) {
+                        gt.collected = true;
+                        openQuestionModal(gt.qIdx);
+                    }
+                });
+            }
+
+            // Latar Langit Pastel Stumble Guys
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, "#7C3AED");
+            bgGrad.addColorStop(0.55, "#EC4899");
+            bgGrad.addColorStop(1, "#FDE047");
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            const cam = {
+                x: stumble.player.x * 0.55,
+                y: stumble.player.y + 2.7,
+                z: stumble.player.z - 5.0
+            };
+
+            // Lantai Arena Segmen Warna-Warni
+            for (let seg = 0; seg < 14; seg++) {
+                const segZ = seg * 4 + 2;
+                const colors = seg % 2 === 0
+                    ? { top: "#38BDF8", front: "#0284C7", side: "#0369A1" }
+                    : { top: "#F472B6", front: "#DB2777", side: "#BE185D" };
+                drawBox3D(ctx, 0, -0.35, segZ, 6.2, 0.7, 4.0, colors, cam, W, H);
+            }
+
+            const renderObjs = [];
+
+            // Palang Berputar 3D
+            stumble.spinners.forEach(sp => {
+                renderObjs.push({
+                    z: sp.z,
+                    draw: () => {
+                        drawBox3D(ctx, 0, 0.55, sp.z, 0.55, 1.1, 0.55, { top: "#FDE047", front: "#EAB308", side: "#CA8A04" }, cam, W, H);
+                        const barX = Math.cos(sp.angle) * 1.4;
+                        drawBox3D(ctx, barX, 0.48, sp.z, 2.6, 0.35, 0.35, { top: "#FB7185", front: "#E11D48", side: "#BE123C" }, cam, W, H);
+                    }
+                });
+            });
+
+            // Bola Penghalang Bergulir
+            stumble.rollers.forEach(rl => {
+                renderObjs.push({
+                    z: rl.z,
+                    draw: () => {
+                        const pt = project3D(rl.x, 0.55, rl.z, cam.x, cam.y, cam.z, W, H);
+                        if (pt) {
+                            const r = Math.max(10, pt.scale * 0.52);
+                            ctx.fillStyle = "#EF4444";
+                            ctx.beginPath();
+                            ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.lineWidth = 3;
+                            ctx.strokeStyle = "#FEF08A";
+                            ctx.stroke();
+                        }
+                    }
+                });
+            });
+
+            // Gerbang Mahkota Emas
+            stumble.gates.forEach((gt, idx) => {
+                renderObjs.push({
+                    z: gt.z,
+                    draw: () => {
+                        const cGate = gt.collected
+                            ? { top: "#34D399", front: "#059669", side: "#047857" }
+                            : { top: "#FEF08A", front: "#F59E0B", side: "#B45309" };
+                        drawBox3D(ctx, -2.5, 1.2, gt.z, 0.45, 2.4, 0.45, cGate, cam, W, H);
+                        drawBox3D(ctx, 2.5, 1.2, gt.z, 0.45, 2.4, 0.45, cGate, cam, W, H);
+                        drawBox3D(ctx, 0, 2.4, gt.z, 5.4, 0.4, 0.45, cGate, cam, W, H);
+                        const pt = project3D(0, 1.45, gt.z, cam.x, cam.y, cam.z, W, H);
+                        if (pt) {
+                            ctx.font = `bold ${Math.max(14, Math.min(28, pt.scale * 0.55))}px sans-serif`;
+                            ctx.textAlign = "center";
+                            ctx.fillStyle = "#FFFFFF";
+                            ctx.fillText(gt.collected ? "✅ GERBANG " + (idx + 1) : "👑 MAHKOTA " + (idx + 1), pt.sx, pt.sy);
+                        }
+                    }
+                });
+            });
+
+            // Karakter Chubby Stumble Guys 3D
+            renderObjs.push({
+                z: stumble.player.z,
+                draw: () => {
+                    const hop = stumble.player.grounded ? Math.abs(Math.sin(stumble.player.bounce)) * 0.14 : 0;
+                    const pt = project3D(stumble.player.x, stumble.player.y + 0.65 + hop, stumble.player.z, cam.x, cam.y, cam.z, W, H);
+                    if (pt) {
+                        const r = Math.max(12, pt.scale * 0.55);
+                        // Badan bulat pastel
+                        ctx.fillStyle = "#38BDF8";
+                        ctx.beginPath();
+                        ctx.arc(pt.sx, pt.sy + r * 0.25, r * 0.85, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = "#1E3A8A";
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+
+                        // Kepala bulat lucu
+                        ctx.fillStyle = "#FDE68A";
+                        ctx.beginPath();
+                        ctx.arc(pt.sx, pt.sy - r * 0.55, r * 0.65, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Mahkota kecil di kepala
+                        ctx.font = `${Math.round(r * 0.7)}px sans-serif`;
+                        ctx.textAlign = "center";
+                        ctx.fillText("👑", pt.sx, pt.sy - r * 1.15);
+                    }
+                }
+            });
+
+            renderObjs.sort((a, b) => b.z - a.z);
+            renderObjs.forEach(o => o.draw());
+
+            state.animId = requestAnimationFrame(stumbleLoop);
+        }
+
+        /* =====================================================================
+           LAYAR AKHIR: RAPOR TP 1-4, SERTIFIKAT & KONFETI
+           ===================================================================== */
+        function renderFinalReport() {
+            document.getElementById("screen-game").classList.add("hidden");
+            document.getElementById("screen-final").classList.remove("hidden");
+
+            const tbody = document.getElementById("rapor-tbody");
+            tbody.innerHTML = "";
+
+            TP_DATA.forEach((tp, idx) => {
+                const tr = document.createElement("tr");
+                const isFirstTry = state.tpFirstTry[idx];
+                const badge = isFirstTry
+                    ? `<span style="background:#D1FAE5; color:#065F46; padding:4px 10px; border-radius:999px; font-weight:800; font-size:0.84rem;">⭐ Tercapai (Jawaban Tepat)</span>`
+                    : `<span style="background:#FEE2E2; color:#991B1B; padding:4px 10px; border-radius:999px; font-weight:800; font-size:0.84rem;">📘 Perlu Pendalaman Materi</span>`;
+
+                tr.innerHTML = `
+                    <td><strong>${tp.code}</strong></td>
+                    <td>${tp.text}</td>
+                    <td>${badge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById("cert-student-name").textContent = state.studentName;
+        }
+
+        function restartAll() {
+            state.roomIdx = 0;
+            state.digitsUnlocked = [false, false, false];
+            state.roomsCompleted = [false, false, false];
+            state.tpFirstTry = [true, true, true, true];
+            document.getElementById("screen-final").classList.add("hidden");
+            document.getElementById("screen-game").classList.remove("hidden");
+            loadRoom(0);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#F59E0B", "#10B981", "#0284C7", "#E11D48", "#8B5CF6"];
+            const pieces = Array.from({ length: 140 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 4,
+                d: Math.random() * 4 + 2,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let frame = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.r * 1.4, p.r);
+                    p.y += p.d;
+                    p.x += Math.sin(frame * 0.05) * 1.2;
+                });
+                frame++;
+                if (frame < 200) {
+                    requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
